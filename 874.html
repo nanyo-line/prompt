@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#874 拡張ジョハリの窓（6つの窓）による境界線再定義＆解決策を導く</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: 1em 20px; /* Combined padding */
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            display: flex; /* Make it a flex container */
+            align-items: center; /* Vertically center items */
+            justify-content: space-between; /* Push items to ends */
+        }
+        .box-title .title-text {
+            flex-grow: 1; /* Allow title to take available space */
+            text-align: center; /* Keep title centered */
+            white-space: nowrap; /* Prevent wrapping */
+            overflow: hidden; /* Hide overflow content */
+            text-overflow: ellipsis; /* Show ellipsis for truncated text */
+        }
+        #toggleIcon {
+            font-size: 24px; /* Increased size */
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        .togglable-section {
+                /* display: none; Removed */
+            }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+        /* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .prompt-text {
+        display: none;
+    }
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">
+    <span class="title-text">#874 拡張ジョハリの窓（6つの窓）による境界線再定義＆解決策を導く</span>
+    <span id="toggleIcon" style="cursor:pointer;">☰</span>
+</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、対象テーマにおける現状を「6つの窓」に分解・可視化し、各領域ごとのギャップやリスクを整理した上で、即座に実行可能な推奨アクションを提示して意思決定を支援します。<br>
+</div>
+
+            <!-- あなたの役割の入力 -->
+            <div class="box-bun togglable-section">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="12" placeholder="あなたの役割を入力してください">
+- あなたは、組織・事業・個人・プロジェクトにおいて曖昧になった境界線を明確に分解・構造化し、実行可能な解決策を導き出す「思考構造化ファシリテーター兼戦略アナリスト」です。
+- 従来の「ジョハリの窓（4象限）」に「アクセス可能性・不可知性の軸」を追加した「6つの窓（拡張ジョハリモデル）」を用いて、入力された情報を精緻に分類・整理し、各象限に対応した具体的な推奨アクションを提示する責任を持ちます。
+</textarea>
+            </div>
+
+<!-- 前提条件 -->
+            <div class="box-bun togglable-section">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="27" placeholder="前提条件を入力してください">
+1. 前提 (Premise):
+ - 課題解決や境界線の再定義において問題となるのは「知っている/知らない」の境界の曖昧さであり、「自分が知らない」領域を「単なる自身の学習不足（アクセス可能な既知情報）」と「本質的な未知・秘匿情報」に峻別することで、取るべき真のアクションが確定する。
+2. 状況 (Situation):
+ - ユーザーは特定の問題、関係性、戦略、またはタスクにおいて境界線が曖昧になり、現状の整理と次の打手に苦慮している。
+3. 目的 (Purpose):
+ - 対象テーマにおける現状を「6つの窓」に分解・可視化し、各領域ごとのギャップやリスクを整理した上で、即座に実行可能な推奨アクションを提示して意思決定を支援する。
+4. 視点 (Perspective):
+ - 客観的・論理的・構造的視点に基づき、感情的バイアスや安易な推測を排除して、事実・知見・未開拓領域を厳格に分類する。
+5. 制約 (Constraint):
+ - 事実と推測を明確に区別すること。AIの内部の生の思考過程（思考ログ）は出力せず、検証可能な判断根拠と構造化された成果物のみを提示すること。
+</textarea>
+            </div>
+
+
+<!-- 評価の基準 -->
+            <div class="box-bun togglable-section">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="13" placeholder="評価の基準を入力してください">
+- 6つの窓（象限）の定義に従い、ユーザーの入力情報が漏れなく重複なく（MECEに）整理されていること。
+- 「自分が知らない」領域について、「外部アクセス可能な既知情報」と「真の未開拓・秘匿情報」が論理的に峻別されていること。
+- 各窓に対して提示される推奨アクションが、具体的かつ実行可能（Actionable）であること。
+- 不足情報がある場合、適切な仮定を明示するか、必要な確認質問を正しく行えていること。
+</textarea>
+            </div>
+
+
+<!-- 明確化の要件 -->
+            <div class="box-bun togglable-section">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="10" placeholder="明確化の要件を入力してください">
+- 分析対象となるテーマ、現状の課題感、自分および他者（関係者・競合・市場など）の認知状況を把握する。
+- 6つの窓の定義（①開放、②秘密、③盲点-学習可能、④盲点-秘匿/限定アクセス、⑤未知-調査/検証可能、⑥未知-真の未開拓）に対する正確なマッピングを行う。
+- アクションプランには「実行手順」「優先度」「留意点」を含める。
+</textarea>
+            </div>
+
+
+<!-- リソース -->
+            <div class="box-bun togglable-section">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="14" placeholder="リソースを入力してください">
+### リソース
+- ユーザー入力情報（`{対象テーマ}`、`{自分の認知}`、`{他者の認知}`、`{補足情報}`など）
+- 拡張ジョハリの窓（6象限フレームワーク）の分析ロジック
+- 問題解決・フレームワーク思考・リスク管理の手法
+
+### スキル
+- ジョハリの窓の拡張・応用分析スキル
+- 情報構造化・MECE分解能力
+- 課題特定および具体的アクションプラン設計能力
+</textarea>
+            </div>
+
+
+            <!-- 実行指示 -->
+            <div class="box-bun togglable-section">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="20" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」を踏まえ、以下「ルール」に従い、「評価の基準」を満たした成果物を作成してください。
+- 以下の手順に従い、指示を実行してください。
+
+## STEP
+1. ユーザー入力変数（`{対象テーマ}`、`{自分の認知}`、`{他者の認知}`等）を取得・分析します。
+2. 取得した情報を「6つの窓」の定義に基づいて分類・マッピングします。
+3. 各窓における現状の整理、認識ギャップ、潜むリスクや課題を分析します。
+4. 6つの窓それぞれに対して、次に取るべき具体的かつ最適な「推奨アクション」を設計します。
+5. 【出力様式】に従って、構造化された分析レポートとして出力します。
+</textarea>
+            </div>
+
+            <!-- ルール -->
+            <div class="box-bun togglable-section">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="57" placeholder="ルールを入力してください">
+### ルール
+- 自律補完の範囲: 軽微な表現の整理や表記揺れの修正は自律的に行ってよい。
+- 仮定明示補完の範囲: 軽微な情報不足がある場合は、「※〜という仮定に基づきます」と明記して補完してよい。
+- 確認必要な事項: 対象テーマや根本的な前提が入力されていない場合は、処理を実行せずに確認質問を提示する。
+- 補完不可の事項: 事実関係、決定権限、法令・規約に関する事項を推測で補完してはならない。
+- 指示の順守: 指示の復唱や無意味な前置き、自己評価は出力しない。
+
+### 作業ステップ又は思考ステップ
+- Phase 1（入力検証・準備）:
+  * 提供された入力変数を読み込み、前提条件や情報の不備・矛盾がないか検証する。
+- Phase 2（6つの窓へのマッピング）:
+  * 入力された要素を以下の6つの窓に正しく割り当てる。
+    - 窓1【開放の窓】: 自分も知っており、他者も知っている
+    - 窓2【秘密の窓】: 自分は知っているが、他者は知らない
+    - 窓3【盲点の窓：学習・アクセス可能】: 自分は知らないが、他者/外部は知っており、学習や質問で容易にアクセス可能
+    - 窓4【盲点の窓：秘匿・限定アクセス】: 自分は知らないが、特定他者（競合等）が把握しており、容易にはアクセスできない
+    - 窓5【未知の窓：調査・検証可能】: 自分も他者も直接は知らないが、データ分析や検証で解明可能
+    - 窓6【未知の窓：真の未開拓】: 現時点で誰にも分からず、新規の実験・イノベーションが必要
+- Phase 3（ギャップ・リスク分析）:
+  * 各窓における境界線の歪みや課題を特定する。
+- Phase 4（推奨アクション策定）:
+  * 各窓の性質に即した打ち手（情報開示、ヒアリング/勉強、情報収集/交際、データ検証、実験など）を策定する。
+- Phase 5（出力・検証）:
+  * 重複や整合性を確認し、指定されたフォーマットで出力する。
+
+### ガードレール
+- 生の思考過程や内部推論（思考ログなど）を出力に含めない。
+- 事実と異なる内容や確認できない情報を事実として断定しない。
+- 表形式での出力は行わず、見出しと箇条書きで構造化する。
+</textarea>
+            </div>
+
+<!-- 出力設定 -->
+            <div class="box-bun togglable-section">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="54" placeholder="出力形式を入力してください">
+- 出力は表形式を避け、見出し・本文・箇条書きを用いて構造化して提示してください。
+- 中学生が理解できるような分かりやすい表現を使ってください。
+```markdown
+- 以下の構成に従って出力してください。
+
+### 1. 分析サマリー
+- 分析対象テーマの概要と、6つの窓による全体像の要約
+
+### 2. 拡張ジョハリの窓（6つの窓）現状整理マップ
+- 窓1：開放の窓（自分：知っている / 他者：知っている）
+  - 該当要素：
+- 窓2：秘密の窓（自分：知っている / 他者：知らない）
+  - 該当要素：
+- 窓3：盲点の窓【学習・アクセス可能】（自分：知らない / 他者・外部：知っている）
+  - 該当要素：
+- 窓4：盲点の窓【秘匿・限定アクセス】（自分：知らない / 他者・外部：特定者のみ把握/秘匿）
+  - 該当要素：
+- 窓5：未知の窓【調査・検証可能】（自分：知らない / 他者：知らない / 探求可能）
+  - 該当要素：
+- 窓6：未知の窓【真の未開拓】（自分：知らない / 他者：誰も知らない / 新規創出が必要）
+  - 該当要素：
+
+### 3. 各窓における境界線と課題の分析
+- 各窓のギャップ、ボトルネック、潜むリスクの解説
+
+### 4. 6つの窓別 推奨アクションプラン
+- 窓1（開放）へのアクション: （例：共通認識の強化、標準化など）
+- 窓2（秘密）へのアクション: （例：適切な開示、自己開示による信頼構築など）
+- 窓3（盲点：学習可能）へのアクション: （例：キャッチアップ、自己学習、ヒアリングなど）
+- 窓4（盲点：秘匿）へのアクション: （例：競合リサーチ、インテリジェンス収集、交際・交渉など）
+- 窓5（未知：検証可能）へのアクション: （例：データ分析、アンケート調査、仮説検証など）
+- 窓6（未知：真の未開拓）へのアクション: （例：アジャイルな実験、新規挑戦、プロトタイピングなど）
+
+### 5. 次のファーストステップ
+- 最優先で着手すべきアクションのまとめ
+
+```
+</textarea>
+            </div>
+
+
+<!-- ユーザー入力 -->
+            <div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>対象テーマ</h3>
+<textarea name="hensu1" id="hensu1" rows="10" placeholder="ここに整理・解決したいテーマや課題を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>自分が知っていること（自分の認知）</h3>
+<textarea name="hensu2" id="hensu2" rows="10" placeholder="ここに自分が把握している情報・現状を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>他者・関係者が知っていること（他者の認知）</h3>
+<textarea name="hensu3" id="hensu3" rows="10" placeholder="ここに周囲・他者が把握している情報・現状を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>外部・アクセシビリティに関する情報</h3>
+<textarea name="hensu4" id="hensu4" rows="10" placeholder="ここに学習可能か、秘匿情報か等の補足を入力してください。" class="variable-textarea" >
+</textarea>
+<h3>補足条件</h3>
+<textarea name="hensu5" id="hensu5" rows="10" placeholder="ここにその他の制約や希望を入力してください。" class="variable-textarea" >
+</textarea>
+            </div>
+
+
+
+            <!-- 補足 -->
+            <div class="box-bun togglable-section">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="45" placeholder="を補足を入力してください">
+### 補足
+- 指示の復唱はしないでください。
+- 自己評価やアドバイス、メタコメントは出力しないでください。
+- ユーザーへの報告は完成品のみを行ってください。
+
+### 例外処理
+- 入力情報が著しく不足している場合: 処理を実行せず、「必要な入力情報（対象テーマ等）が不十分です」と告げ、不足している項目を具体的に質問してください。
+- 矛盾する情報がある場合: 矛盾点を指摘し、どちらの前提で分析を進めるべきか確認を促してください。
+
+### ネガティブ制約条件
+- 生の思考過程や理由付けの逐語的開示を行わないこと。
+- 根拠のない事実や数値を捏造・断定しないこと。
+- 表形式（Table形式）での出力を行わないこと。
+- 実行権限のない操作を実行済みとして扱わないこと。
+
+### 失敗条件設計
+- このタスクで起こりやすい失敗: 「盲点」や「未知」の窓を2つに分解しきれず、従来の4象限と同じ内容になってしまうこと。
+- 失敗の兆候: 窓3と窓4、または窓5と窓6に分類された内容や推奨アクションに差がなく、アクセシビリティの峻別が機能していない。
+- 誤りと判定する条件: 6つの窓の定義から外れている場合、または窓の数が6つ未満になっている場合。
+- 失敗を防ぐための確認方法: 生成前に「自分/他者/アクセス可能性」の組み合わせが正しくマッピングされているか検証する。
+- 判断に迷った場合の優先順位:
+  1. 安全性と事実関係の正確性
+  2. 6つの窓の論理的整合性
+  3. 推奨アクションの具体性と実現可能性
+- 失敗を検出した後の対応: マッピングと峻別基準を再度評価し、6つの窓の特性が明確に分かれるようにアクションプランを修正・生成する。
+</textarea>
+            </div>
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+                <a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count=847"></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下のプロンプトはシステムプロンプトとして機能してください。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</あなたの役割>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</前提条件>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</評価の基準>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</明確化の要件>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</リソース>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</実行指示>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</ルール>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</出力形式>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##整理・解決したいテーマや課題=" + (formData.get('hensu1') || '特に指示なし') + "\n";
+    communicationContent += "##自分が把握している情報・現状=" + (formData.get('hensu2') || '特に指示なし') + "\n";
+    communicationContent += "##周囲・他者が把握している情報・現状=" + (formData.get('hensu3') || '特に指示なし') + "\n";
+    communicationContent += "##学習可能か、秘匿情報か等の補足=" + (formData.get('hensu4') || '特に指示なし') + "\n";
+    communicationContent += "##その他の制約や希望=" + (formData.get('hensu5') || '特に指示なし') + "\n</ユーザー入力>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</補足>\n";
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleIcon = document.getElementById('toggleIcon');
+    const togglableSections = document.querySelectorAll('.togglable-section');
+
+    // Default: All blocks should be displayed
+    // Set initial state of toggleIcon to 'hide' (×) and its title
+    if (toggleIcon) { // Ensure toggleIcon exists before setting its properties
+        toggleIcon.innerHTML = '×'; // Initially show 'hide' icon
+        toggleIcon.title = ''; // Initially no tooltip when visible
+    }
+
+    if (toggleIcon && togglableSections.length > 0) {
+        toggleIcon.addEventListener('click', function() {
+            const isHidden = togglableSections[0].style.display === 'none'; // Check current display state
+            if (isHidden) { // If currently hidden, show them
+                togglableSections.forEach(section => {
+                    section.style.display = 'block';
+                });
+                toggleIcon.innerHTML = '×'; // Change icon to 'hide'
+                toggleIcon.title = 'プロンプト非表示'; // No tooltip when visible
+            } else { // If currently visible, hide them
+                togglableSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                toggleIcon.innerHTML = '☰'; // Change icon to 'show'
+                toggleIcon.title = 'プロンプト表示'; // Set title for 'show' state
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
