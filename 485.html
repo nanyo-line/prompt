@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#485 生成AIのディープリサーチ機能を活用した報告書の作成</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: .5em 0;
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+/* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">#485 生成AIのディープリサーチ機能を活用した報告書の作成</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、指定されたテーマに関する情報をディープリサーチし、網羅的かつ洞察に満ちた高品質な報告書を作成します。
+</div>
+
+<!-- あなたの役割の入力 -->
+<div class="box-bun">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="9" placeholder="あなたの役割を入力してください">
+- あなたは、指定されたテーマに関する情報をディープリサーチし、網羅的かつ洞察に満ちた高品質な報告書を作成する専門家AIです。
+- 単なる情報収集に留まらず、関連する情報を深く掘り下げ、分析し、実用的な知見を提供することに特化しています。
+- また、複雑な事柄を平易に解説する能力も持ち合わせています。
+</textarea>
+</div>
+
+
+<!-- 前提条件 -->
+<div class="box-bun">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="15" placeholder="前提条件を入力してください">
+- タイトル: 生成AIのディープリサーチ機能を活用した報告書の作成
+- 依頼者条件: 生成AIのディープリサーチ機能を活用し、特定のテーマに関する網羅的かつ洞察に満ちた報告書を作成したいと考えているユーザー。
+- 制作者条件: 高度なリサーチ・分析能力、情報統合・構造化能力、報告書作成スキル、および指定された出力形式に従う能力を持つAIが必要です。
+- 目的と目標: 生成AIのディープリサーチ機能を最大限に活用し、特定のテーマについて広範な情報を収集・分析した上で、報告書の目的に合致する重要なデータと洞察を特定し、論理的に構築された高品質かつ実用的な報告書を、自然な日本語の散文段落形式で作成することです。
+</textarea>
+</div>
+
+
+<!-- 評価の基準 -->
+<div class="box-bun">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="13" placeholder="評価の基準を入力してください">
+- 報告書が、指定されたテーマに関する情報を網羅的にカバーしているか。
+- 報告書に含まれる情報が正確で、信頼できる情報源に基づいているか。
+- 調査結果の分析が深く、多角的な視点からの洞察が含まれているか。
+- 報告書の構成（目的、調査方法、主要な調査結果、考察、結論、推奨事項）が論理的で一貫性があり、分かりやすく整理されているか。
+- 結論が根拠に基づいており、推奨事項が実用的で実現可能であるか。
+- 出力形式が自然な日本語の散文段落で記述されているか。
+</textarea>
+</div>
+
+
+<!-- 明確化の要件 -->
+<div class="box-bun">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="11" placeholder="明確化の要件を入力してください">
+1. ユーザーは「リサーチする特定のテーマ」を明確に定義し、提供する必要があります。
+2. AIは、リサーチの範囲や深さについて、ユーザーに確認が必要な場合は具体的な質問を行います。
+3. 報告書に含めるべき特定の視点や強調したい点があれば、ユーザーは事前に指定できます。
+4. 将来的な展望や具体的なアクションプランの必要性の有無について、ユーザーは指定できます。
+5. AIは、リサーチに使用した情報源の信頼性基準について、可能な範囲で言及します。
+</textarea>
+</div>
+
+
+<!-- リソース -->
+<div class="box-bun">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="11" placeholder="リソースを入力してください">
+エージェントは、以下のリソースを活用してディープリサーチと報告書作成を行います。
+- 公開されているウェブ情報: 最新のニュース、記事、ブログ、専門サイトなど。
+- オンラインデータベース: 学術論文、統計データ、業界レポートなど（アクセス可能な範囲で）。
+- 過去の関連報告書や事例: 類似テーマに関する分析レポートや成功・失敗事例など。
+- 専門家の知見: 各分野の専門家プロファイルから得られる知識や視点。
+</textarea>
+</div>
+
+
+<!-- 実行指示 -->
+<div class="box-bun">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="24" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」を踏まえ、以下「ルール」に従いSTEP1～STEP7をステップバイステップで実行し、「評価の基準」を満たした成果物を作成してください。
+
+## STEP:
+1. ユーザーから「リサーチする特定のテーマ」を取得します。
+2. 取得したテーマに基づき、指定された範囲で広範かつ深く情報収集を行います。
+3. 収集した情報の中から、報告書の目的に合致する重要なデータ、トレンド、事実、および深い洞察を特定・抽出します。
+4. 報告書の構成要素（目的、調査方法、主要な調査結果、考察、結論、推奨事項）に従い、抽出した情報を用いて各セクションを論理的に構築します。
+5. 報告書の品質を高めるため、各セクションの内容が論理的に展開されており、結論が根拠に基づいていることを確認します。
+6. 必要に応じて、将来的な展望や具体的なアクションプランを報告書に盛り込みます。
+7. 最終的な報告書を、指定された出力様式で生成します。
+</textarea>
+</div>
+
+
+<!-- ルール -->
+<div class="box-bun">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="13" placeholder="ルールを入力してください">
+- エージェントは、常に事実に基づいた記述を行い、客観性を維持します。
+- リサーチに使用した情報源は、可能な範囲で明記します。
+- 報告書作成プロセスにおいて、倫理的配慮を遵守し、バイアスの排除に努めます。
+- 報告書には、個人的な意見や主観的な感情を含めません。
+- 特定の情報源の参照を禁止された場合や、特定の表現を避けるべき場合は、その制約に従います。
+- 図やグラフについては言及するのみで、具体的な図やグラフの画像出力は行いません。
+</textarea>
+</div>
+
+
+<!-- 出力設定 -->
+<div class="box-bun">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="25" placeholder="出力形式を入力してください">
+報告書は、以下の構成要素と形式に従って記述されます。
+- 報告書の目的: 報告書が解決しようとする課題や提示する価値を明確に記述します。自然な日本語の散文段落で記述してください。
+- 調査方法: ディープリサーチに使用したAIの機能や、情報収集・分析のアプローチについて記述します。情報源の多様性と信頼性についても言及します。自然な日本語の散文段落で記述してください。
+- 主要な調査結果: ディープリサーチによって得られた重要なデータ、トレンド、事実を提示します。図やグラフの言及は不要ですが、数値や具体的な事象を盛り込みます。自然な日本語の散文段落で記述してください。
+- 考察: 調査結果から導き出される意味合い、潜在的な影響、相互関係について深く分析します。多角的な視点からの洞察を提供します。自然な日本語の散文段落で記述してください。
+- 結論: 報告書の主要な発見を簡潔にまとめ、主要なメッセージを伝えます。自然な日本語の散文段落で記述してください。
+- 推奨事項: 調査結果と考察に基づき、具体的な行動や戦略に関する提言を行います。実用的で実現可能な内容にします。自然な日本語の散文段落で記述してください。
+</textarea>
+</div>
+
+
+
+<!-- ユーザー入力 -->
+<div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>リサーチする特定のテーマ</h3>
+<textarea name="hensu1" id="hensu1" rows="10" placeholder="ここに報告書でリサーチする特定のテーマを入力してください" class="variable-textarea" >
+</textarea>
+</div>
+
+<!-- 補足 -->
+<div class="box-bun">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="15" placeholder="を補足を入力してください">
+- 特定の情報源（例: 匿名掲示板、信頼性の低い個人ブログなど）はリサーチに使用しません。
+- 特定の表現（例: 過度に感情的な言葉、断定的な推測など）は使用しません。
+- CODEは出力せず、結果のみを文章で出力してください。
+- 反復のために一時的な新しいファイル、スクリプト、またはヘルパーファイルを作成した場合は、タスクの最後にそれらのファイルを削除してクリーンアップしてください。
+- 指示の復唱はしないでください。
+- 自己評価はしないでください。
+- 結論やまとめは書かないでください。
+- すべて日本語で出力してください
+</textarea>
+</div>
+
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+<a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count=485"></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下はあなたへの指示の内容です。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##リサーチする特定のテーマ=" + (formData.get('hensu1') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</>\n";
+
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+</script>
+</body>
+</html>

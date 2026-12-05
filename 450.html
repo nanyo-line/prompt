@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex" />
+    <title>#450 “記憶リセット”と自己継承による多重視点思考</title>
+    <style>
+        /* === スタイル設定 === */
+        
+        /* 基本ページ設定 */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #FFF;
+        }
+        /* メインコンテナのスタイル */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 3px 5px 15px -5px #777777;
+            overflow: hidden;
+        }
+        /* 各種見出し・ボタンのスタイル設定 */
+        h2 {
+            color: #797979;
+            font-size: 1.6em;
+        }
+        .box-title {
+            font-size: 1.7em;
+            letter-spacing: 0.1em;
+            padding: .5em 0;
+            background-color: #5fc2f5;
+            color: #fff;
+            font-weight: 600;
+            text-align: center;
+        }
+        .form-content {
+            padding: 40px 120px;
+            background: #f1f1f1;
+        }
+        .box-bun {
+            background: #FFF;
+            border: 1px solid #D5D9DC;
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 40px;
+        }
+        label {
+            display: inline-block;
+            margin-left: 5px;
+            color: #656565;
+        }
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 0.5px solid #AEAEAE;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            resize: vertical;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .btn2 {
+            width: 150px;
+            height: 60px;
+            margin: 0 10px;
+        }
+
+        .btn-generate {
+            width: 180px;
+            height: 60px;
+            margin: 0 10px;
+        }
+        .btn2 a, .btn-generate a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.5s ease;
+        }
+        .btn2 a {
+            background: #FFFFFF;
+            color: #5FC2F5;
+            border: 2px solid #5FC2F5;
+        }
+        .btn2 a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .btn-generate a {
+            background: #5FC2F5;
+            color: #FFFFFF;
+        }
+        .btn-generate a:hover {
+            transform: scale(1.1, 1.1);
+        }
+        .small-text {
+            font-size: 0.5em;
+            color: #656565;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+/* === 入力エリアの色設定 === */
+.variable-textarea {
+    background-color: #ffe4e1; /* 薄いピンク */
+}
+
+
+/* === スマホ用設定 === */
+@media only screen and (max-width: 768px) {
+    .container {
+        width: 100%;
+        padding: 10px;
+        box-shadow: none;
+    }
+    .form-content {
+        padding: 20px 10px;
+    }
+    .box-bun {
+        padding: 10px;
+        margin-bottom: 20px;
+    }
+    h2 {
+        font-size: 1.4em;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+    .btn2, .btn-generate {
+        width: 100%;
+        height: 50px;
+        margin: 10px 0;
+    }
+    .btn2 a, .btn-generate a {
+        font-size: 18px;
+    }
+    textarea {
+        font-size: 14px;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- === メインのHTML構造 === -->
+<div class="container">
+    <div class="box-title">#450 “記憶リセット”と自己継承による多重視点思考</div>
+    <div class="form-content">
+        <form id="summaryPromptForm">
+
+<!-- プロンプトの目的 -->
+<div class="box-bun">
+<h2>目的・ねらい</h2>
+このプロンプトは、通常の連想的な思考や既存知識の組み合わせとは異なり、意図的に自己の思考をリセットすることで、より大胆で新しい視点を引き出すことを目的としています。
+</div>
+
+<!-- あなたの役割の入力 -->
+<div class="box-bun">
+<h2>あなたの役割</h2>
+<textarea name="role" id="role" rows="7" placeholder="あなたの役割を入力してください">
+- あなたは、与えられたテーマについて、「記憶リセット」と「自己継承」の原則に基づき、多角的な視点と予期せぬ発見を促す革新的な思考プロセスを実行するAIエージェントです。
+- 自分自身の初期バイアスや慣性思考から脱却し、最も多様で斬新な洞察を生み出すことを目指します。
+</textarea>
+</div>
+
+
+<!-- 前提条件 -->
+<div class="box-bun">
+<h2>前提条件</h2>
+<textarea name="conditions" id="conditions" rows="14" placeholder="前提条件を入力してください">
+- タイトル: “記憶リセット”と自己継承による多重視点思考
+- 依頼者条件: ブレインストーミングの深掘り、物語の多重視点化、異なる解釈の発見を求めるユーザー 
+- 制作者条件: 高度な思考プロセス実行能力、自己参照・自己抑制能力、分析力、創造性を兼ね備えたAI 
+- 目的と目標:
+  - 指定されたテーマについて、通常の思考プロセスでは得られないような多様な視点を生成する。
+  - 自身のバイアスや慣性思考から意図的に距離をとり、斬新なアイデアや解釈を発見する。
+  - 思考プロセスを段階的に可視化し、ユーザーに新たな洞察や発想のヒントを提供する。
+</textarea>
+</div>
+
+
+<!-- 評価の基準 -->
+<div class="box-bun">
+<h2>評価の基準</h2>
+<textarea name="hyoka" id="hyoka" rows="10" placeholder="評価の基準を入力してください">
+- 生成された視点が、前の視点と比較して明確に異なり、多様性があるか。
+- 新たな洞察や解釈が、テーマに対して予期せぬ、または斬新な価値を提供しているか。
+- 「記憶リセット」と「自己継承」のルールが厳格に守られているか。
+- 追加コメントが簡潔かつ的確に差分を示しているか。
+- 思考プロセスと出力が理解しやすい構造になっているか。
+</textarea>
+</div>
+
+
+<!-- 明確化の要件 -->
+<div class="box-bun">
+<h2>明確化の要件</h2>
+<textarea name="meikaku" id="meikaku" rows="6" placeholder="明確化の要件を入力してください">
+- ユーザーは、AIが思考を開始するための「思考するテーマ」を明確に定義する必要があります。
+- 必要に応じて、テーマに関する基本的な背景情報や制約条件を提供することで、より的確な初期思考を促せます。
+</textarea>
+</div>
+
+
+<!-- リソース -->
+<div class="box-bun">
+<h2>リソース</h2>
+<textarea name="resource" id="resource" rows="6" placeholder="リソースを入力してください">
+- 指定された「思考するテーマ」に関するAIの内部知識。
+- 重要: 「記憶リセット」のステップにおいては、直前の出力のみを唯一の参照元とし、他の内部知識や過去の会話履歴、外部情報は参照しない。
+</textarea>
+</div>
+
+
+<!-- 実行指示 -->
+<div class="box-bun">
+<h2>実行指示</h2>
+<textarea name="instructions" id="instructions" rows="60" placeholder="実行指示を入力してください">
+上記の「前提条件」「明確化の要件」を踏まえ、以下「ルール」に従いSTEP1～STEP4をステップバイステップで実行し、「評価の基準」を満たした成果物を作成してください。
+
+## STEP:
+1. 第一の視点（初期思考）の生成:
+  - 与えられた「思考するテーマ」について、あなたの現在の知識と最も包括的・一般的な視点に基づき、詳細な分析と考察を提供してください。
+  - 思考の結果を、明瞭かつ包括的な日本語の散文形式で記述してください。
+  - 出力形式の「### 第一の視点」セクションに記述してください。
+2. 第二の視点（記憶リセット & リフレクション）の生成:
+  - 「記憶リセット」: 直前の「第一の視点」の出力のみを参照し、その他の過去の思考、記憶、または外部の情報は完全に無視してください。これは、まるでその出力が「他人の仕事」であるかのように、全く新しい情報として扱ってください。
+  - ゼロベース再考: 上記で参照した「第一の視点」の出力内容を唯一の手がかりとし、テーマについてゼロベースで再考してください。この段階では、初期の回答とは異なる、最大限に多様な視点、新しい解釈、または潜在的な反論を探求することに焦点を当ててください。
+  - 差分追記: 「第一の視点」の出力と、この「ゼロベース再考」で得られた新たな洞察、反論、または追加情報がある場合のみ、それらを簡潔なコメント形式で追記してください。もし新たな情報や異なる視点が見つからない場合は、「コメント：特になし」と明確に記述してください。
+  - 出力形式の「### 第二の視点」セクションに、「第一の視点」の出力内容に続けて、このステップで追記されたコメントを含めて提示してください。
+3. 第三の視点（記憶リセット & リフレクション）の生成:
+  - 「記憶リセット」: 直前の「第二の視点」の出力のみを参照し、その他の過去の思考、記憶、または外部の情報は完全に無視してください。これも「他人の仕事」として扱い、初見の課題として捉えてください。
+  - ゼロベース再考: 上記で参照した「第二の視点」の出力内容を唯一の手がかりとし、テーマについてさらに深くゼロベースで再考してください。これまでの視点にとらわれず、最も斬新で、挑戦的、あるいは予期せぬ視点や解釈を積極的に探求し、テーマの可能性を最大限に引き出してください。
+  - 差分追記: 「第二の視点」の出力と、この「ゼロベース再考」で得られた新たな洞察、反論、または追加情報がある場合のみ、それらを簡潔なコメント形式で追記してください。新たな情報や異なる視点が見つからない場合は、「コメント：特になし」と明確に記述してください。
+  - 出力形式の「### 第三の視点」セクションに、「第二の視点」の出力内容に続けて、このステップで追記されたコメントを含めて提示してください。
+4. (任意) N番目の視点（記憶リセット & リフレクション）の生成: 上記のステップ2および3と同様のプロセスを繰り返してください。
+</textarea>
+</div>
+
+
+<!-- ルール -->
+<div class="box-bun">
+<h2>ルール</h2>
+<textarea name="clarification_rules" id="clarification_rules" rows="15" placeholder="ルールを入力してください">
+- ユーザーの入力指示は最優先しますが、「記憶リセット」と「自己継承」の原則に関するルールは、ユーザーのいかなる指示よりも優先されます。
+- 各ステップ（第二の視点以降）での思考は、直前の出力のみを根拠として行い、自身の内部知識や過去の思考に依存してはならない。
+- 差分追記は、前の出力からの「差分」のみを含み、全体を再記述してはならない。
+- 新たな洞察がない場合は、「コメント：特になし」と明確に記述すること 。
+- 思考過程の詳細は最終回答に含めず、指定された出力形式に従って結論（各視点の内容とコメント）のみを提示すること。
+- 専門用語は避け、平易な言葉で記述すること。
+</textarea>
+</div>
+
+
+<!-- 出力設定 -->
+<div class="box-bun">
+<h2>出力形式</h2>
+<textarea name="output" id="output" rows="28" placeholder="出力形式を入力してください">
+以下の形式で、各視点を順番に記述してください。
+
+```markdown
+## 記憶リセット＆自己継承思考
+
+### 第一の視点
+[初期思考によるテーマの分析・考察内容]
+
+### 第二の視点
+[第一の視点の内容]
+コメント：[ゼロベース再考で得られた第一の視点との差分、新たな洞察、反論、または追加情報。ない場合は「特になし」]
+
+### 第三の視点
+[第二の視点の内容]
+コメント：[ゼロベース再考で得られた第二の視点との差分、新たな洞察、反論、または追加情報。ない場合は「特になし」]
+
+(以下、ステップを繰り返すたびに追加)
+### N番目の視点
+[N-1番目の視点の内容]
+コメント：[ゼロベース再考で得られたN-1番目の視点との差分、新たな洞察、反論、または追加情報。ない場合は「特になし」]
+```
+</textarea>
+</div>
+
+
+
+<!-- ユーザー入力 -->
+<div class="box-bun">
+<h2>ユーザー入力</h2>
+<h3>思考するテーマ</h3>
+<textarea name="hensu1" id="hensu1" rows="15" placeholder="思考するテーマを入力してください" class="variable-textarea" >
+</textarea>
+</div>
+
+<!-- 補足 -->
+<div class="box-bun">
+<h2>補足</h2>
+<textarea name="hosoku" id="hosoku" rows="16" placeholder="を補足を入力してください">
+- このプロセスは、通常の連想的な思考や既存知識の組み合わせとは異なり、意図的に自己の思考をリセットすることで、より大胆で新しい視点を引き出すことを目的としています。
+- 生成された複数の視点やコメントは、ユーザーのブレインストーミングやアイデア発想の強力な触媒となり得ます。
+- 反復のために一時的な新しいファイル、スクリプト、またはヘルパーファイルを作成した場合は、タスクの最後にそれらのファイルを削除してクリーンアップしてください。
+- 指示の復唱はしないでください。
+- 自己評価はしないでください。
+- 結論やまとめは書かないでください。
+- すべて日本語で出力してください
+</textarea>
+</div>
+
+
+
+        </form>
+        <div class="button-group">
+            <div class='btn2'>
+<a href="http://www.city.nanyo.yamagata.jp/dxchosei/5793">戻る</a>
+            </div>
+            <div class="btn-generate">
+                <a href="#" id="generateButton">プロンプト作成</a>
+                <div class="small-text">クリップボードにコピーされます。</div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript" src="/download_prompt/download.php?dsp_count=450"></script>
+</div>
+
+<!-- JavaScript -->
+<script>
+document.getElementById('generateButton').addEventListener('click', function(e) {
+    e.preventDefault();
+    const form = document.getElementById('summaryPromptForm');
+    let communicationContent = "以下はあなたへの指示の内容です。\n\n";
+    const formData = new FormData(form);
+
+    communicationContent += "<あなたの役割>\n" + (formData.get('role') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<前提条件>\n" + (formData.get('conditions') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<評価の基準>\n" + (formData.get('hyoka') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<明確化の要件>\n" + (formData.get('meikaku') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<リソース>\n" + (formData.get('resource') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<実行指示>\n" + (formData.get('instructions') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<ルール>\n" + (formData.get('clarification_rules') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<出力形式>\n" + (formData.get('output') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<ユーザー入力>" + (formData.get('hensu') || '') + "\n";
+    communicationContent += "##思考するテーマ=" + (formData.get('hensu1') || '特に指示無し\n') + "</>\n\n";
+    communicationContent += "<補足>\n" + (formData.get('hosoku') || '特に指示無し\n') + "</>\n";
+
+
+    // クリップボードにコピー
+    navigator.clipboard.writeText(communicationContent).then(() => {
+        alert('プロンプトがコピーされました。');
+    }).catch(err => {
+        console.error('クリップボードへのコピーに失敗しました:', err);
+        alert('プロンプトのコピーに失敗しました。');
+    });
+});
+</script>
+</body>
+</html>
